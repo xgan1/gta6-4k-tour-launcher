@@ -1,0 +1,57 @@
+<?xml version='1.0' encoding='utf-8'?>
+<menu>
+  
+  <group title="光照、反射与光追">
+    <field id="light" key="AMBIENT" label="环境光估算" blank="off" values="off=关闭|0.5=0.5|0.8=0.8|1=1" />
+    <field id="reflection" key="AMBIENT_SPECULAR" label="反射估算" blank="0" values="1=开启|0=关闭" />
+    <field id="water-light" key="WATER_LIGHT" label="水面光照" blank="on" values="on=开启|0=关闭" />
+    <field id="probe" key="PROBE_NEUTRAL" label="中性探针光照" values="0.3=开启|0=关闭" />
+    <field id="fog" key="AMBIENT_AIR" label="雾强度上限" blank="off" values="off=不限|1=1|1.5=1.5|2=2" />
+    <field id="shadow" key="SHADOW_LIFT" label="提亮暗部" values="0=关闭|0.03=10%|0.06=20%|0.09=30%|0.12=40%|0.15=50%|0.18=60%|0.21=70%|0.24=80%|0.27=90%|0.3=100%" />
+    <field id="rt-build" key="BVH_BUILDER" label="光追结构构建（实验）" blank="0" values="1=开启|0=关闭" tip="原 F1 菜单标注此路径较慢，可能出现画面错误。" />
+    <field id="rt-native" key="RT_NATIVE" label="原生光追路径" blank="0" values="1=开启|0=关闭" />
+    <field id="rt-hw" key="RT_HW" label="RTX 硬件光追" blank="off" values="off=关闭|1=开启|bound=仅计算边界|native=原生遍历|native-card=原生遍历与三角形求交|check=核对边界（慢）|check-guided=核对引导遍历（慢）|check-native=核对原生遍历（慢）" tip="选择硬件模式时会同时启用原生光追路径。核对模式用于诊断。" />
+  </group>
+  <group title="HDR 与显示">
+    <field id="hdr-white" key="HDR_WHITE" label="HDR 纸白亮度" blank="203" values="80=80 尼特|100=100 尼特|120=120 尼特|160=160 尼特|203=203 尼特（默认）|250=250 尼特|300=300 尼特|400=400 尼特" />
+    <field id="hdr-picture" key="HDR_TITLE" label="HDR 画面来源" blank="game" values="game=游戏渲染 HDR|0=将 SDR 放进 HDR10" />
+    <field id="fullscreen" key="FULLSCREEN" label="窗口模式" blank="0" values="1=无边框全屏|0=窗口" />
+  </group>
+  <group title="超分、补帧与延迟">
+    <field id="dlss-model" key="DLSS_PRESET" label="DLSS 模型" blank="default" values="default=默认模型|auto=按超分模式自动|k=K|j=J|m=M|l=L" />
+    <field id="rr" key="DLSS_RR" label="DLSS 光线重建" values="1=开启|0=关闭" tip="需要同时启用 DLSS 超分或 DLAA，并且场景支持光线重建。" />
+    <field id="rr-model" key="RR_PRESET" label="光线重建模型" blank="default" values="default=默认模型|d=D|e=E|f=F" />
+    <field id="movie-gate" key="MOVIE_GATE" label="过场暂停补帧" blank="0" values="1=开启|0=关闭" />
+    <field id="reflex" key="REFLEX" label="NVIDIA Reflex" blank="off" values="off=关闭|on=开启|boost=开启并加速" tip="需要 DLSS 或补帧加载 Streamline。" />
+    <field id="reflex-start" key="REFLEX_ORIGIN_SLEEP" label="Reflex 在帧首等待" blank="on" values="on=开启|0=关闭" />
+  </group>
+  <group title="手柄、键鼠与快捷键" bindings="true">
+    <field id="controls" key="CONTROLS" label="输入方式" blank="auto" values="auto=自动识别|gamepad=手柄|keyboard=键盘|dualsense=DualSense 原生" />
+    <field id="mnk" key="MNK" label="鼠标与键盘" blank="0" values="1=开启|0=关闭" />
+    <field id="mouse-capture" key="MOUSE_CAPTURE" label="鼠标锁定到窗口" blank="0" values="1=开启|0=关闭" />
+    <field id="camera-center" key="VEHICLE_AUTO_CENTER" label="驾驶镜头自动回中" blank="0" values="1=开启|0=关闭" />
+    <field id="english-keys" key="IME_ENGLISH" label="使用英文键盘布局" blank="0" values="1=开启|0=关闭" />
+    </group>
+  <group title="帧率与性能统计">
+    <field id="limit" key="MENU_FPS" label="基础帧率上限" values="30=30 FPS|60=60 FPS|120=120 FPS|1000=不限制" />
+    <field id="fps-line" key="FPS_LINE" label="屏幕帧率" values="1=开启|0=关闭" />
+    <field id="advisor" key="ADVISOR" label="瓶颈提示" values="1=开启|0=关闭" />
+    <field id="panel" key="PANEL" label="统计面板" values="1=开启|0=关闭" />
+    <field id="stage-times" key="STAGE_TIMES" label="各阶段耗时" blank="0" values="1=精简|2=详细|0=关闭" />
+  </group>
+  <group title="高级渲染与管线">
+    <field id="scratch" key="REUSE_FRONT_SCRATCH" label="复用刷新工作区" blank="0" values="1=开启|0=关闭" />
+    <field id="early-depth" key="EARLY_DEPTH" label="提前深度测试" blank="0" values="1=开启|0=关闭" />
+    <field id="copy-back" key="WC_NO_BACK" label="跳过大块回拷" blank="0" values="1=开启|0=关闭" />
+    <field id="soft-views" key="SOFT_VIEWS" label="资源视图回退" blank="off" values="copies=开启|off=关闭" />
+    <field id="texture-wait" key="TEXTURE_NO_WAIT" label="跳过纹理等待" blank="0" values="1=开启|0=关闭" />
+    <field id="painted" key="PAINTED_EVERY" label="纹理重绘频率" blank="off" values="off=关闭|1=每帧|4=每 4 帧" />
+    <field id="bake" key="BAKE_TEXTURES_MS" label="烘焙前更新所有纹理" blank="on" values="on=开启|0=仅更新本次使用的纹理" />
+    <field id="barriers" key="NARROW_BARRIERS" label="缩小 GPU 屏障范围" blank="0" values="1=开启|0=关闭" />
+    <field id="indirect" key="INDIRECT_BATCH" label="间接命令批处理" values="0=关闭|1=一级|2=二级" />
+    <field id="thin" key="THIN" label="轻量命令列表" blank="0" values="1=开启|0=关闭" />
+    <field id="join" key="JOIN_PARTS" label="合并命令片段" blank="off" values="off=关闭|8=每组 8 段" />
+    <field id="async" key="ASYNC_SUBMIT" label="异步提交" blank="0" values="1=开启|0=关闭" />
+    <field id="trim" key="ALLOCATOR_TRIM" label="回收命令列表内存" blank="0" values="1=开启|0=关闭" />
+  </group>
+  </menu>

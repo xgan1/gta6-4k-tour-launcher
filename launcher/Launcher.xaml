@@ -1,0 +1,148 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="GTA6 4K Tour Launcher · 游览版 3.0" Width="1032" Height="680" MinWidth="770" MinHeight="510"
+        WindowStartupLocation="CenterScreen" Background="#18121C" Foreground="#FAF4F4"
+        FontFamily="Microsoft YaHei UI, Segoe UI" FontSize="14"
+        UseLayoutRounding="True" SnapsToDevicePixels="True" TextOptions.TextFormattingMode="Display">
+  <Window.Resources>
+    <LinearGradientBrush x:Key="Sunset" StartPoint="0,0.6" EndPoint="1,0.3">
+      <GradientStop Color="#FA79AD" Offset="0"/>
+      <GradientStop Color="#FFA584" Offset=".53"/>
+      <GradientStop Color="#FFD578" Offset="1"/>
+    </LinearGradientBrush>
+    <Style TargetType="ComboBoxItem">
+      <Setter Property="Foreground" Value="#FBF5F9"/>
+      <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+      <Setter Property="Padding" Value="12,8"/>
+      <Setter Property="Template"><Setter.Value>
+        <ControlTemplate TargetType="ComboBoxItem">
+          <Border x:Name="Row" Background="Transparent" CornerRadius="4" Padding="{TemplateBinding Padding}">
+            <ContentPresenter/>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsSelected" Value="True"><Setter TargetName="Row" Property="Background" Value="#563247"/></Trigger>
+            <Trigger Property="IsHighlighted" Value="True"><Setter TargetName="Row" Property="Background" Value="#75405A"/></Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value></Setter>
+    </Style>
+    <Style TargetType="ComboBox">
+      <Setter Property="Foreground" Value="#FFF7FA"/>
+      <Setter Property="MinHeight" Value="40"/>
+      <Setter Property="VerticalContentAlignment" Value="Center"/>
+      <Setter Property="ScrollViewer.CanContentScroll" Value="True"/>
+      <Setter Property="Template"><Setter.Value>
+        <ControlTemplate TargetType="ComboBox">
+          <Grid>
+            <Border Name="Face" CornerRadius="6" Background="#2E2431" BorderBrush="#584455" BorderThickness="1"/>
+            <ToggleButton Focusable="False" ClickMode="Press" Background="Transparent"
+                          IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
+              <ToggleButton.Template><ControlTemplate TargetType="ToggleButton"><Border Background="Transparent"/></ControlTemplate></ToggleButton.Template>
+            </ToggleButton>
+            <ContentPresenter IsHitTestVisible="False" Margin="13,4,34,4" VerticalAlignment="Center"
+                Content="{TemplateBinding SelectionBoxItem}" ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"/>
+            <Path IsHitTestVisible="False" Margin="0,0,14,0" HorizontalAlignment="Right" VerticalAlignment="Center"
+                  Data="M 0,0 L 5,5 L 10,0" Stroke="#E8C5D9" StrokeThickness="1.5" StrokeLineJoin="Round"/>
+            <Popup Name="PART_Popup" Placement="Bottom" IsOpen="{TemplateBinding IsDropDownOpen}" AllowsTransparency="True" Focusable="False">
+              <Border MinWidth="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}" Margin="0,3,0,0"
+                      CornerRadius="7" Padding="4" Background="#2B202E" BorderBrush="#755267" BorderThickness="1">
+                <ScrollViewer MaxHeight="300" VerticalScrollBarVisibility="Auto"><ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained"/></ScrollViewer>
+              </Border>
+            </Popup>
+          </Grid>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Face" Property="BorderBrush" Value="#9B7189"/></Trigger>
+            <Trigger Property="IsKeyboardFocusWithin" Value="True"><Setter TargetName="Face" Property="BorderBrush" Value="#FFC091"/></Trigger>
+            <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".56"/></Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value></Setter>
+    </Style>
+    <Style x:Key="FieldLabel" TargetType="TextBlock">
+      <Setter Property="Foreground" Value="#E4CEDD"/><Setter Property="FontSize" Value="13"/>
+      <Setter Property="Margin" Value="0,0,0,6"/>
+    </Style>
+    <Style TargetType="CheckBox">
+      <Setter Property="Focusable" Value="True"/>
+      <Setter Property="Template"><Setter.Value>
+        <ControlTemplate TargetType="CheckBox">
+          <Border Name="Toggle" Padding="5,4" BorderThickness="1" BorderBrush="Transparent" CornerRadius="5" Background="Transparent">
+            <StackPanel Orientation="Horizontal">
+              <Grid Width="32" Height="18"><Border Name="Track" CornerRadius="9" Background="#645766"/>
+                <Ellipse Name="Thumb" Width="12" Height="12" Margin="3,0" Fill="#F8ECF4" HorizontalAlignment="Left"/></Grid>
+              <ContentPresenter VerticalAlignment="Center" Margin="8,0,0,0"/>
+            </StackPanel>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsChecked" Value="True"><Setter TargetName="Track" Property="Background" Value="#F497A6"/><Setter TargetName="Thumb" Property="Fill" Value="#332232"/><Setter TargetName="Thumb" Property="HorizontalAlignment" Value="Right"/></Trigger>
+            <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Toggle" Property="BorderBrush" Value="#FFD087"/></Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value></Setter>
+    </Style>
+    <Style TargetType="Button">
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+        <Border Name="Surface" CornerRadius="7" Padding="12,8" Background="{StaticResource Sunset}" BorderThickness="2" BorderBrush="Transparent">
+          <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        </Border>
+        <ControlTemplate.Triggers>
+          <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Surface" Property="Background" Value="#FFC39A"/></Trigger>
+          <Trigger Property="IsPressed" Value="True"><Setter TargetName="Surface" Property="Background" Value="#F29D94"/></Trigger>
+          <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Surface" Property="BorderBrush" Value="White"/></Trigger>
+          <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Surface" Property="Opacity" Value=".45"/></Trigger>
+        </ControlTemplate.Triggers>
+      </ControlTemplate></Setter.Value></Setter>
+    </Style>
+  </Window.Resources>
+  <Grid Name="Layout">
+    <Grid.ColumnDefinitions><ColumnDefinition Width="0.68*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+    <Border Name="Poster" Background="#211725" ClipToBounds="True">
+      <Viewbox Stretch="Uniform" VerticalAlignment="Center" HorizontalAlignment="Center">
+        <Grid Width="400" Height="600">
+          <Image Name="Art" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" AutomationProperties.Name="日落下的海岸公路"/>
+          <Border><Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#00191023" Offset=".50"/><GradientStop Color="#72191023" Offset=".77"/>
+            <GradientStop Color="#EF1B1220" Offset="1"/></LinearGradientBrush></Border.Background></Border>
+          <StackPanel Margin="31,0,20,28" VerticalAlignment="Bottom">
+            <Rectangle Width="39" Height="3" Fill="{StaticResource Sunset}" HorizontalAlignment="Left" Margin="2,0,0,0"/>
+            <TextBlock FontFamily="Bahnschrift, Segoe UI" FontWeight="Bold" FontSize="68" FontStyle="Italic" Foreground="#FFF3E2"><Run Foreground="{StaticResource Sunset}">VI</Run><Run>ctory</Run></TextBlock>
+            <TextBlock Text="游览启动器" FontSize="19" FontWeight="SemiBold" Foreground="#FFF0EC" Margin="2,-2,0,0"/>
+          </StackPanel>
+        </Grid>
+      </Viewbox>
+    </Border>
+    <Grid Grid.Column="1">
+      <Grid.Background><LinearGradientBrush StartPoint="0,0" EndPoint=".92,1"><GradientStop Color="#322331"/><GradientStop Color="#1D1722" Offset=".52"/><GradientStop Color="#19131E" Offset="1"/></LinearGradientBrush></Grid.Background>
+      <Grid Margin="28,23,28,18" MaxWidth="700">
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <Grid Margin="0,0,0,17">
+          <TextBlock Text="启动设置" FontSize="27" FontWeight="Bold"/>
+          <TextBlock Text="游览版 3.0" HorizontalAlignment="Right" VerticalAlignment="Center" FontFamily="Bahnschrift, Segoe UI" FontSize="15" Foreground="#F4B4A9"/>
+        </Grid>
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+          <StackPanel Margin="0,0,3,0">
+<DockPanel Margin="0,0,0,12"><Button DockPanel.Dock="Right" Name="Browse" Content="选择游戏…"/><TextBlock Name="TitlePath" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,10,0"/></DockPanel>
+<TextBlock Text="启动地点" Style="{StaticResource FieldLabel}"/><ComboBox Name="Place"/>
+<Grid Name="PictureOptions" Margin="0,15,0,0">
+              <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="14"/><ColumnDefinition/></Grid.ColumnDefinitions>
+              <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+              <StackPanel><TextBlock Text="分辨率档位" Style="{StaticResource FieldLabel}"/><ComboBox Name="SizeChoice" AutomationProperties.Name="分辨率档位"/></StackPanel>
+              <StackPanel Grid.Column="2"><TextBlock Text="场景渲染" Style="{StaticResource FieldLabel}"/><ComboBox Name="Scaling" AutomationProperties.Name="场景渲染"/></StackPanel>
+              <StackPanel Grid.Row="1" Margin="0,15,0,0"><TextBlock Text="生成帧倍率" Style="{StaticResource FieldLabel}"/><ComboBox Name="Generation" AutomationProperties.Name="生成帧倍率"/></StackPanel>
+              <StackPanel Grid.Row="1" Grid.Column="2" Margin="0,15,0,0"><TextBlock Text="首选语言" Style="{StaticResource FieldLabel}"/><ComboBox Name="LanguageChoice" AutomationProperties.Name="首选语言"/></StackPanel>
+            </Grid>
+            <CheckBox Name="Hdr" IsChecked="False" Content="HDR10" Foreground="#FDE9EC" HorizontalAlignment="Left" Margin="-5,10,0,0"/>
+<CheckBox Name="Prewarm" Content="启动前增量预热管线" IsChecked="True" Foreground="White"/>
+<Expander Header="单人秘籍与手柄" Foreground="#F4D7E5" Margin="0,9,0,0"><StackPanel>
+<CheckBox Name="Cheats" Content="启用 Switch Pro 截图键组合" IsChecked="True" Foreground="White"/>
+<TextBlock Name="CheatText" TextWrapping="Wrap" Margin="5" LineHeight="23" Foreground="#F4D7E5"/>
+</StackPanel></Expander>
+<TextBlock Text="渲染和输入设置" FontSize="17" FontWeight="SemiBold" Margin="0,12,0,4"/>
+<TextBlock Text="标有「实时」的项目可在游戏运行时调整；其余设置在下次启动时生效。" TextWrapping="Wrap" Foreground="#E4CEDD" FontSize="12"/>
+<StackPanel Name="MenuGroups"/>
+<WrapPanel Margin="0,14,0,4"><Button Name="Bindings" Content="编辑键鼠映射" Margin="0,0,6,5"/><Button Name="GetSdk" Content="获取 NVIDIA 组件" Margin="0,0,6,5"/><Button Name="OpenData" Content="存档与日志" Margin="0,0,6,5"/></WrapPanel>
+<TextBlock Text="个人项目 · 基于 Kemerd / Broadside-RT 和 VIctory-NVIDIA。许可与致谢见随附说明。" TextWrapping="Wrap" Foreground="#DABCCD" FontSize="12" Margin="0,8,0,5"/>
+</StackPanel></ScrollViewer>
+<StackPanel Grid.Row="2" Margin="0,9,0,0"><TextBlock Name="Status" Text="准备就绪" TextWrapping="Wrap" Margin="0,0,0,8"/>
+<Button Name="Launch" Content="▶  启动游戏" FontWeight="Bold" FontSize="18"/></StackPanel>
+</Grid></Grid></Grid></Window>

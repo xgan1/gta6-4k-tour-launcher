@@ -1,0 +1,20 @@
+/dist/
+/TourData/
+/TourRuntime-*/
+/target/
+/renderer/target/
+__pycache__/
+*.pyc
+*.pdb
+*.obj
+
+# Local sessions, diagnostics and credentials
+.env
+.env.*
+*.log
+*.dmp
+*.pfx
+*.key
+*.pem
+.vs/
+.codex/
